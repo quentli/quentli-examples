@@ -1,0 +1,10 @@
+{
+  "name": "quentli-examples",
+  "private": true,
+  "scripts": {
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build",
+    "check": "pnpm lint && pnpm build"
+  },
+  "packageManager": "pnpm@10.12.1"
+}

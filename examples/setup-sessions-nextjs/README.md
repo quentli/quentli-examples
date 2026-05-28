@@ -22,11 +22,14 @@ Este ejemplo demuestra cómo usar las Sesiones de Configuración de Quentli para
    pnpm install
    ```
 
-2. Crea un archivo `.env.local` con tu API key de Quentli:
+2. Copia `.env.example` a `.env.local` y configura tu API key de Quentli:
    ```bash
+   NEXT_PUBLIC_QUENTLI_API_URL=https://api.demo.quentli.com/v1
    QUENTLI_API_KEY=tu_api_key_aqui
    NEXT_PUBLIC_APP_URL=http://localhost:3001
    ```
+
+   `QUENTLI_API_KEY` es obligatoria para crear sesiones de configuración.
 
 3. Ejecuta el servidor de desarrollo:
    ```bash
@@ -108,4 +111,3 @@ Consulta la [documentación de @quentli/js](../../../quentli-js/README.md) para 
 - [Documentación de Quentli](https://docs.quentli.com)
 - [Guía de Sesiones de Configuración](https://docs.quentli.com/setup-sessions)
 - [Documentación de Next.js](https://nextjs.org/docs)
-

@@ -16,6 +16,15 @@ export async function createPaymentSession({
   customerName: string;
   displayMode: "CUSTOMER_PORTAL" | "EMBEDDED" | "CUSTOM";
 }) {
+  const apiKey = process.env.QUENTLI_API_KEY;
+
+  if (!apiKey) {
+    return {
+      success: false,
+      error: "Configura QUENTLI_API_KEY en .env.local antes de crear sesiones de pago.",
+    };
+  }
+
   // Set up the payload for the Quentli API
   const now = new Date();
   const expiresAt = new Date(now.getTime() + 60 * 60 * 1000).toISOString(); // 1 hour from now
@@ -25,7 +34,7 @@ export async function createPaymentSession({
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.QUENTLI_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         "User-Agent": "Quentli-NextJS-Demo",
       },
       body: JSON.stringify({

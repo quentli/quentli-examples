@@ -266,7 +266,6 @@ export default function WithQuentliJS() {
               disabled={demoFinished}
               className="rounded border border-gray-300 dark:border-gray-700 px-3 py-2 bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="ej. 12345"
-              required
             />
           </div>
 

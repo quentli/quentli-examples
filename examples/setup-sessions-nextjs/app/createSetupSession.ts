@@ -14,12 +14,21 @@ export async function createSetupSession({
   customerName: string;
   displayMode: "CUSTOMER_PORTAL" | "EMBEDDED" | "CUSTOM";
 }) {
+  const apiKey = process.env.QUENTLI_API_KEY;
+
+  if (!apiKey) {
+    return {
+      success: false,
+      error: "Configura QUENTLI_API_KEY en .env.local antes de crear sesiones de configuración.",
+    };
+  }
+
   try {
     const response = await fetch(`${QUENTLI_API_URL}/setup-sessions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${process.env.QUENTLI_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         "User-Agent": "Quentli-NextJS-Demo",
       },
       body: JSON.stringify({
@@ -74,4 +83,3 @@ export async function createSetupSession({
     };
   }
 }
-
