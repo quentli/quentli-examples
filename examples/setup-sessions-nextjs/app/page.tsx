@@ -1,7 +1,7 @@
 "use client";
 
 import { Quentli } from "@quentli/js";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import { createSetupSession } from "./createSetupSession";
 
 type DisplayModeType = "CUSTOMER_PORTAL" | "EMBEDDED" | "CUSTOM";
@@ -31,13 +31,6 @@ export default function SetupSessionsDemo() {
   const [setupStatus, setSetupStatus] = useState<"COMPLETE" | "CANCELED" | null>(null);
   const [iframeLoading, setIframeLoading] = useState(false);
   const iframeContainerRef = useRef<HTMLDivElement | null>(null);
-
-  // Update customerId when customerName changes and id hasn't been manually edited
-  useEffect(() => {
-    if (!customerIdEdited && customerName.trim()) {
-      setCustomerId(slugify(customerName));
-    }
-  }, [customerName, customerIdEdited]);
 
   function resetDemo() {
     setCustomerName("");
@@ -219,7 +212,16 @@ export default function SetupSessionsDemo() {
               id="customerName"
               type="text"
               value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
+              onChange={(e) => {
+                const nextCustomerName = e.target.value;
+                setCustomerName(nextCustomerName);
+
+                if (!customerIdEdited) {
+                  setCustomerId(
+                    nextCustomerName.trim() ? slugify(nextCustomerName) : ""
+                  );
+                }
+              }}
               disabled={demoFinished}
               className="rounded border border-gray-300 dark:border-gray-700 px-3 py-2 bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="ej. Alicia Ríos"

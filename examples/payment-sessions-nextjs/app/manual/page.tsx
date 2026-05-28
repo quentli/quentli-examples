@@ -53,13 +53,6 @@ export default function Home() {
   const [iframeLoading, setIframeLoading] = useState(true);
   const [paymentStatus, setPaymentStatus] = useState<"COMPLETE" | "CANCELED" | null>(null);
 
-  // Update customerId when customerName changes and id hasn't been manually edited
-  useEffect(() => {
-    if (!customerIdEdited && customerName.trim()) {
-      setCustomerId(slugify(customerName));
-    }
-  }, [customerName, customerIdEdited]);
-
   // Listen for messages from iframe and popup
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -299,7 +292,16 @@ export default function Home() {
               id="customerName"
               type="text"
               value={customerName}
-              onChange={(e) => setCustomerName(e.target.value)}
+              onChange={(e) => {
+                const nextCustomerName = e.target.value;
+                setCustomerName(nextCustomerName);
+
+                if (!customerIdEdited) {
+                  setCustomerId(
+                    nextCustomerName.trim() ? slugify(nextCustomerName) : ""
+                  );
+                }
+              }}
               disabled={!!paymentStatus}
               className="rounded border border-gray-300 dark:border-gray-700 px-3 py-2 bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
               placeholder="ej. Alicia Ríos"
