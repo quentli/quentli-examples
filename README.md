@@ -5,6 +5,19 @@ Este repositorio contiene ejemplos de integración con la API de Quentli para di
 ## Ejemplos Disponibles
 
 - [**payment-sessions-nextjs**](./examples/payment-sessions-nextjs): Implementación de sesiones de pago con Next.js, demostrando la creación de sesiones de pago y redirección a la página de pago de Quentli.
+- [**setup-sessions-nextjs**](./examples/setup-sessions-nextjs): Implementación de sesiones de configuración con Next.js para guardar métodos de pago sin realizar un cobro inmediato.
+
+## Desarrollo
+
+Este repositorio usa `pnpm` workspaces para ejecutar validaciones en todos los ejemplos desde la raíz:
+
+```bash
+pnpm install
+pnpm lint
+pnpm build
+```
+
+Cada ejemplo incluye un archivo `.env.example` con las variables necesarias para correrlo localmente.
 
 ## Sobre Quentli
 
@@ -29,4 +42,4 @@ Quentli es una plataforma que automatiza la cobranza de negocios por medio de pa
 
 ## Licencia
 
-Este proyecto está licenciado bajo la licencia MIT - ver los archivos individuales para más detalles. 
+Este proyecto está licenciado bajo la licencia MIT - ver los archivos individuales para más detalles.

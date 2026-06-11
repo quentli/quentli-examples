@@ -2,7 +2,7 @@
 
 Este proyecto es una demostración de cómo implementar sesiones de pago utilizando la API de Quentli en una aplicación Next.js. La aplicación permite a los usuarios crear sesiones de pago y presentar el checkout de Quentli de múltiples formas.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fquentli%2Fquentli-examples%2Ftree%2Fmain%2Fpayment-sessions-nextjs&env=QUENTLI_API_KEY&project-name=quentli-payment-sessions&demo-title=Demo%20de%20Quentli&demo-description=Demostraci%C3%B3n%20de%20c%C3%B3mo%20implementar%20sesiones%20de%20pago%20utilizando%20la%20API%20de%20Quentli&demo-url=https%3A%2F%2Fquentli-example-payment-sessions-nextjs.vercel.app%2F)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fquentli%2Fquentli-examples%2Ftree%2Fmain%2Fexamples%2Fpayment-sessions-nextjs&env=QUENTLI_API_KEY&project-name=quentli-payment-sessions&demo-title=Demo%20de%20Quentli&demo-description=Demostraci%C3%B3n%20de%20c%C3%B3mo%20implementar%20sesiones%20de%20pago%20utilizando%20la%20API%20de%20Quentli&demo-url=https%3A%2F%2Fquentli-example-payment-sessions-nextjs.vercel.app%2F)
 
 ## Ejemplos Incluidos
 
@@ -54,18 +54,15 @@ Abre [http://localhost:3000](http://localhost:3000) con tu navegador para ver el
 
 ## Variables de Entorno
 
-Este proyecto utiliza variables de entorno para la configuración. Crea un archivo `.env.local` en el directorio raíz con las siguientes variables:
+Este proyecto utiliza variables de entorno para la configuración. Copia `.env.example` a `.env.local` y configura tu API key de Quentli:
 
 ```
-# Variables de entorno
-
 NEXT_PUBLIC_QUENTLI_API_URL=https://api.demo.quentli.com/v1
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 QUENTLI_API_KEY=<tu_clave_api_aquí>
-
 ```
 
-Si no se configuran, la aplicación utilizará valores predeterminados.
+`QUENTLI_API_KEY` es obligatoria para crear sesiones de pago.
 
 ## Más Información
 
